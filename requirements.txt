@@ -1,0 +1,35 @@
+# EduAnalytics Dependencies
+# ==========================
+# Install with: pip install -r requirements.txt
+
+# ── Core ────────────────────────────────────────────────────────────────────
+PySide6>=6.8.0
+SQLAlchemy>=2.0.0
+python-dotenv>=1.0.0
+
+# ── Data Science / ML ────────────────────────────────────────────────────────
+numpy>=1.26.0
+scikit-learn>=1.5.0
+joblib>=1.4.0
+
+# ── Charts & Reports ────────────────────────────────────────────────────────
+matplotlib>=3.9.0
+python-pptx>=1.0.0
+
+# ── API Layer ───────────────────────────────────────────────────────────────
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic>=2.9.0
+
+# ── Database ────────────────────────────────────────────────────────────────
+psycopg2-binary>=2.9.0          # Supabase PostgreSQL sync
+
+# ── AI / LLM ────────────────────────────────────────────────────────────────
+# Ollama runs externally (docker or local install)
+# Groq / Gemini use standard HTTP — no extra package needed
+
+# ── WhatsApp ────────────────────────────────────────────────────────────────
+requests>=2.32.0                  # UltraMsg / Meta APIs
+
+# ── Utilities ───────────────────────────────────────────────────────────────
+qtawesome>=1.3.0

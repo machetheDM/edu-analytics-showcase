@@ -1,0 +1,74 @@
+# EduAnalytics Docker Compose
+# ============================
+# One-command deployment stack for EduAnalytics + optional Ollama sidecar.
+#
+# Start:
+#   docker compose up -d
+#
+# View logs:
+#   docker compose logs -f api
+#
+# Stop:
+#   docker compose down
+
+version: "3.9"
+
+services:
+  # ── FastAPI Data API ────────────────────────────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: app
+    container_name: eduanalytics-api
+    ports:
+      - "8000:8000"
+    environment:
+      - EDUANALYTICS_API_KEY=${EDUANALYTICS_API_KEY:-dev-key-change-me}
+      - SUPABASE_DIRECT_URL=${SUPABASE_DIRECT_URL:-}
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    volumes:
+      # Persist SQLite database + trained models across container restarts
+      - ./data:/app/data
+      # Mount .env for runtime config changes without rebuild
+      - ./.env:/app/.env:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - eduanalytics
+
+  # ── Ollama (optional local LLM sidecar) ─────────────────────────────────
+  ollama:
+    image: ollama/ollama:latest
+    container_name: eduanalytics-ollama
+    volumes:
+      - ollama-models:/root/.ollama
+    ports:
+      - "11434:11434"
+    environment:
+      - OLLAMA_ORIGINS=*
+    # GPU support (uncomment if NVIDIA Docker runtime is available)
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+    restart: unless-stopped
+    networks:
+      - eduanalytics
+
+networks:
+  eduanalytics:
+    driver: bridge
+
+volumes:
+  ollama-models:
+    driver: local
