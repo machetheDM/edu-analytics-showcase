@@ -10,13 +10,36 @@
 
 **Dingaan Mahlatse Machethe**  
 Head of STEM Department — Mahlontebe Secondary School, Limpopo, South Africa  
-Dual MSc Candidate: Data Science (UEL / Unicaf) | Cybersecurity — Cloud Security Architect (EC-Council University)
+MSc Data Science (University of East London) | MSc Cybersecurity — Cloud Security Architecture (EC-Council University) | PGDip Data Science (Regenesys Business School)
+
+---
+
+## Problem → Technique → Result
+
+### The Problem
+South African public schools manage 950+ learners using manual spreadsheets, paper-based scheduling, and fragmented admin workflows. There is no early warning system for at-risk learners — teachers discover failures only after term-end marks are captured. Department of Education compliance (CAPS/Umalusi rules, curriculum coverage audits, 3-day marking compliance) is tracked on paper. School administrators spend 10+ hours/week on manual report generation.
+
+### Techniques Used
+- **Supervised ML (scikit-learn):** RandomForest classifier with 20 engineered features (subject marks, term averages, core-subject minimums, STEM/Language differentials), 5-fold stratified cross-validation, ROC-AUC evaluation, `joblib` model persistence
+- **Unsupervised ML (scikit-learn):** K-Means clustering (k=5) on 11-subject feature matrix with `StandardScaler` normalization, cluster centroid analysis for STEM vs Language dominance profiling
+- **NLP / LLM Integration:** 25+ named query intents with keyword pattern matching, subject alias resolution, LLM context injection from live SQLite database, multi-provider architecture (Ollama / Groq / Gemini) with shared `chat_streaming()` interface
+- **Data Engineering:** SASAMS government CSV importer parsing Department of Education exports, offline-first SQLite → Supabase PostgreSQL sync engine with `bcrypt` re-hashing, `QTimer`-based 10-minute auto-sync
+- **API Design:** FastAPI with Pydantic validation, `X-API-Key` middleware auth, CORS, 8 REST endpoints for analytics and predictions
+- **Optimisation:** Combinatorial scheduling algorithm — 100 random simulations, multi-objective scoring, two-phase hill-climbing for exam invigilation timetables
+- **DevOps:** Multi-stage Docker build (Python 3.13 slim), Docker Compose with Ollama sidecar, health checks
+
+### The Result
+- **Automated at-risk identification** for 950+ learners — RandomForest model flags learners with <40% average or core subject <30% before term-end
+- **AI-generated narrative reports** for HODs and principals — 5-phase agent pipeline (Analyst → Prioritiser → Communicator → Orchestrator → Trend) produces stakeholder-specific communications
+- **Trend detection** — e.g. identified Grade 11 MATH pass rate dropped 26.5 percentage points T1→T2, triggering intervention
+- **10+ hours/week saved** — replaced manual spreadsheet analysis, paper-based exam scheduling, and fragmented report generation
+- **Production deployment** — in active institutional use, syncing to Supabase PostgreSQL consumed by EduPortal (mahlontebe.org.za, 950+ users)
 
 ---
 
 ## What This Is
 
-EduAnalytics is a multi-module desktop application that replaces manual spreadsheets, paper-based scheduling, and fragmented administrative workflows with an integrated, offline-first system. When internet is available, it automatically syncs learner data to a shared Supabase PostgreSQL database consumed by its sister web application, **EduPortal** (Next.js 15, deployed on Vercel at [mahlontebe.org.za](https://www.mahlontebe.org.za)).
+EduAnalytics is a multi-module desktop application that replaces manual spreadsheets, paper-based scheduling, and fragmented administrative workflows with an integrated, offline-first system. When internet is available, it automatically syncs learner data to a shared Supabase PostgreSQL database consumed by its sister web application, **EduPortal** (Next.js 16, deployed on Vercel at [mahlontebe.org.za](https://www.mahlontebe.org.za)).
 
 The two systems share the same learner records via the bridge key `eaLearnerNumber` — this is not two isolated apps, but a production-grade integrated EdTech ecosystem.
 
