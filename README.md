@@ -1,8 +1,22 @@
 # EduAnalytics
 
-**Automated School Administration & Academic Intelligence Desktop Application**
+### Cut at-risk learner identification from weeks of manual mark review down to minutes — for 950+ learners at a rural South African high school. Designed, built and deployed solo, and in daily institutional use.
 
-> Production-grade PySide6 desktop application built for a South African public high school (950+ learners, 30+ educators). In active institutional use.
+**Automated School Administration & Academic Intelligence Desktop Application** — PySide6 · scikit-learn · FastAPI · SQLite → Supabase
+
+---
+
+## 📸 Screenshots
+
+| Predictive dashboard | Written-work compliance audit |
+|---|---|
+| ![EduAnalytics dashboard showing learner analytics and at-risk predictions](screenshots/dashboard.webp) | ![Automated written-work audit report](screenshots/audit_1.webp) |
+
+| Consolidated audit output | Role-based login |
+|---|---|
+| ![Consolidated audit of written work across departments](screenshots/audit_2.webp) | ![Role-based authentication screen](screenshots/login.webp) |
+
+> 🎥 **Demo video coming soon** — a short walkthrough of the at-risk prediction flow, from SASAMS import to generated intervention report.
 
 ---
 
