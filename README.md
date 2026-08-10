@@ -8,13 +8,18 @@
 
 ## 📸 Screenshots
 
-| Predictive dashboard | Written-work compliance audit |
-|---|---|
-| ![EduAnalytics dashboard showing learner analytics and at-risk predictions](screenshots/dashboard.webp) | ![Automated written-work audit report](screenshots/audit_1.webp) |
+Real output from the system — the monthly written-work compliance audit,
+generated from captured classwork, homework and test records across every
+subject and grade.
 
-| Consolidated audit output | Role-based login |
+| Written-work compliance audit | Consolidated audit output |
 |---|---|
-| ![Consolidated audit of written work across departments](screenshots/audit_2.webp) | ![Role-based authentication screen](screenshots/login.webp) |
+| ![Automated written-work audit report showing classwork, homework and test counts per subject for Grades 8 to 12](screenshots/audit_1.webp) | ![Consolidated audit of written work across departments](screenshots/audit_2.webp) |
+
+> **Application UI screenshots are pending.** The desktop dashboard and login
+> screens run against live learner records, so publishable captures have to be
+> taken from a simulated dataset rather than production. Rather than show
+> anything that is not the real system, they are left out until that is done.
 
 > 🎥 **Demo video coming soon** — a short walkthrough of the at-risk prediction flow, from SASAMS import to generated intervention report.
 
